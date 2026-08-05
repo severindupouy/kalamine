@@ -399,6 +399,28 @@ class KeyboardLayout:
             shape = "ISO"
         self.meta["geometry"] = shape
 
+    def re_geometry(self, geometry: str) -> None:
+        """Switch to another geometry, keeping the layer content.
+
+        Kalamine key ids are shared across geometries, so switching e.g.
+        from ERGO (which uses the same key set as ISO) or ISO to ANSI only
+        drops the keys the target geometry does not provide (the ISO 102nd
+        key). The layout is parsed with its native geometry first, then
+        re-homed here.
+        """
+
+        shape = geometry.upper()
+        if shape not in GEOMETRY:
+            shape = "ISO"
+        self.meta["geometry"] = shape
+
+        keys = {"spce"}  # the space key is not part of the geometry rows
+        for row in GEOMETRY[shape].rows:
+            keys.update(row.keys)
+        for layer in self.layers.values():
+            for key in [k for k in layer if k not in keys]:
+                del layer[key]
+
     @property
     def base(self) -> List[str]:
         """Base + 1dk layers."""

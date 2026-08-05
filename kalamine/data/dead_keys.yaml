@@ -3,6 +3,11 @@
 # 'acute' <=> dead_acute, 'grave' <=> dead_grave, etc.
 # https://help.ubuntu.com/community/GtkDeadKeyTable
 
+# The 'combining' field is used by the Android KCM driver: Android key
+# character maps cannot compose dead key sequences, so dead keys are
+# emitted as the corresponding combining character (e.g. U+0301 for the
+# acute accent), which the platform IME ligates with the next letter.
+
 # The only exception is the '1dk' key, which is:
 #   - a standard dead key for the macOS and Windows drivers;
 #   - a dead level key  for the Linux driver:
@@ -28,6 +33,7 @@
   alt:  ÀàÈèÌìǸǹÒòÙùẀẁỲỳЀѐЍѝ
   alt_space: '`'  # U+0060 GRAVE ACCENT
   alt_self:  '`'  # U+0060 GRAVE ACCENT
+  combining: "\u0300"  # U+0300 COMBINING GRAVE ACCENT
 
 - char: '*‟' # there’s no “double grave accent” Unicode character :(
   name: doublegrave
@@ -35,6 +41,7 @@
   alt:  ȀȁȄȅȈȉȌȍȐȑȔȕѶѷ
   alt_space: '‟'  # U+201F HIGH REVERSED-9 QUOTATION MARK
   alt_self:  '‟'  # U+201F HIGH REVERSED-9 QUOTATION MARK
+  combining: "\u030F"  # U+030F COMBINING DOUBLE GRAVE ACCENT
 
 - char: '*´'
   name: acute
@@ -42,6 +49,7 @@
   alt:  ÁáĆćÉéǴǵÍíḰḱĹĺḾḿŃńÓóṔṕŔŕŚśÚúẂẃÝýŹźΆάΈέΉήΊίΌόΎύΏώЃѓЌќ
   alt_space: "'"  # U+0027 APOSTROPHE
   alt_self:  '´'  # U+00B4 ACUTE ACCENT
+  combining: "\u0301"  # U+0301 COMBINING ACUTE ACCENT
 
 - char: '*”' # for the symmetry with the doublegrave ID
   name: doubleacute
@@ -49,6 +57,7 @@
   alt:  ŐőŰűӲӳ
   alt_space: "”"  # U+201D RIGHT DOUBLE QUOTATION MARK
   alt_self:  "˝"  # U+02DD DOUBLE ACUTE ACCENT
+  combining: "\u030B"  # U+030B COMBINING DOUBLE ACUTE ACCENT
 
 - char: '*^'
   name: circumflex
@@ -56,6 +65,7 @@
   alt:  ÂâĈĉÊêĜĝĤĥÎîĴĵÔôŜŝÛûŴŵŶŷẐẑ⁰¹²³⁴⁵⁶⁷⁸⁹⁽⁾⁺⁻⁼
   alt_space: '^'  # U+005E CIRCUMFLEX ACCENT
   alt_self:  '^'  # U+005E CIRCUMFLEX ACCENT
+  combining: "\u0302"  # U+0302 COMBINING CIRCUMFLEX ACCENT
 
 - char: '*ˇ'
   name: caron
@@ -63,6 +73,7 @@
   alt:  ǍǎČčĎďĚěǦǧȞȟǏǐǨǩĽľŇňǑǒŘřŠšŤťǓǔŽžǮǯ₀₁₂₃₄₅₆₇₈₉₍₎₊₋₌
   alt_space: 'ˇ'  # U+02C7 CARON
   alt_self:  'ˇ'  # U+02C7 CARON
+  combining: "\u030C"  # U+030C COMBINING CARON
 
 - char: '*˘'
   name: breve
@@ -70,6 +81,7 @@
   alt:  ĂăĔĕĞğĬĭŎŏŬŭᾸᾰῘῐῨῠӐӑӖӗӁӂЙйЎў
   alt_space: '˘'  # U+02D8 BREVE
   alt_self:  '˘'  # U+02D8 BREVE
+  combining: "\u0306"  # U+0306 COMBINING BREVE
 
 - char: '*⁻'
   name: invertedbreve
@@ -77,6 +89,7 @@
   alt:  ȂȃȆȇȊȋȎȏȖȗȒȓ
   alt_space: '˘'  # U+02D8 BREVE
   alt_self:  '˘'  # U+02D8 BREVE
+  combining: "\u0311"  # U+0311 COMBINING INVERTED BREVE
 
 - char: '*~'
   name: tilde
@@ -84,6 +97,7 @@
   alt:  ÃãẼẽĨĩÑñÕõŨũṼṽỸỹ≲≳≃
   alt_space: '~'  # U+007E TILDE
   alt_self:  '~'  # U+007E TILDE
+  combining: "\u0303"  # U+0303 COMBINING TILDE
 
 - char: '*¯'
   name: macron
@@ -91,6 +105,7 @@
   alt:  ĀāǢǣĒēḠḡĪīŌōŪūȲȳ
   alt_space: '¯'  # U+00AF MACRON
   alt_self:  'ˉ'  # U+02C9 MODIFIER LETTER MACRON
+  combining: "\u0304"  # U+0304 COMBINING MACRON
 
 - char: '*¨'
   name: diaeresis
@@ -98,6 +113,7 @@
   alt:  ÄäËëḦḧÏïÖöẗÜüẄẅẌẍŸÿΪϊΫϋӒӓЁёӚӛӜӝӞӟӤӥЇїӦӧӪӫӰӱӴӵӸӹӬӭ
   alt_space: '"'  # U+0022 QUOTATION MARK
   alt_self:  '¨'  # U+00A8 DIAERESIS
+  combining: "\u0308"  # U+0308 COMBINING DIAERESIS
 
 - char: '*˚'
   name: abovering
@@ -105,6 +121,7 @@
   alt:  ÅåŮůẘẙ
   alt_space: '˚'  # U+02DA RING ABOVE
   alt_self:  '˚'  # U+02DA RING ABOVE
+  combining: "\u030A"  # U+030A COMBINING RING ABOVE
 
 - char: '*¸'
   name: cedilla
@@ -112,6 +129,7 @@
   alt:  ÇçḐḑȨȩĢģḨḩĶķĻļŅņŖŗŞşŢţ
   alt_space: '¸'  # U+00B8 CEDILLA
   alt_self:  '¸'  # U+00B8 CEDILLA
+  combining: "\u0327"  # U+0327 COMBINING CEDILLA
 
 - char: '*,'
   name: belowcomma
@@ -119,6 +137,7 @@
   alt:  ȘșȚț
   alt_space: ',' # U+002C COMMA
   alt_self:  ',' # U+002C COMMA
+  combining: "\u0326"  # U+0326 COMBINING COMMA BELOW
 
 - char: '*˛'
   name: ogonek
@@ -126,6 +145,7 @@
   alt:  ĄąĘęĮįǪǫŲų
   alt_space: '˛'  # U+02DB OGONEK
   alt_self:  '˛'  # U+02DB OGONEK
+  combining: "\u0328"  # U+0328 COMBINING OGONEK
 
 - char: '*/'
   name: stroke
@@ -133,6 +153,7 @@
   alt:  ȺⱥɃƀȻȼĐđɆɇǤǥĦħƗɨɈɉŁłØøⱣᵽɌɍŦŧɄʉɎɏƵƶ≮≰≱≯≠
   alt_space: '/'  # U+002F SOLIDUS
   alt_self:  '/'  # U+002F SOLIDUS
+  combining: "\u0338"  # U+0338 COMBINING LONG SOLIDUS OVERLAY
 
 - char: '*˙'
   name: abovedot
@@ -140,6 +161,7 @@
   alt:  ȦȧḂḃĊċḊḋĖėḞḟĠġḢḣİıȷĿŀṀṁṄṅȮȯṖṗṘṙṠṡṪṫẆẇẊẋẎẏŻż
   alt_space: '˙'  # U+02D9 DOT ABOVE
   alt_self:  '˙'  # U+02D9 DOT ABOVE
+  combining: "\u0307"  # U+0307 COMBINING DOT ABOVE
 
 - char: '*.'
   name: belowdot
@@ -147,6 +169,7 @@
   alt:  ẠạḄḅḌḍẸẹḤḥỊịḲḳḶḷṂṃṆṇỌọṚṛṢṣṬṭỤụṾṿẈẉỴỵẒẓ
   alt_space: '.'  # U+002E FULL STOP
   alt_self:  '.'  # U+002E FULL STOP
+  combining: "\u0323"  # U+0323 COMBINING DOT BELOW
 
 - char: '*µ'
   name: greek

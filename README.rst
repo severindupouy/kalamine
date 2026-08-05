@@ -84,6 +84,7 @@ Get all distributable keyboard drivers:
       ├─ layout.xkb_keymap     # Linux (user)
       ├─ layout.xkb_symbols    # Linux (root)
       ├─ layout.json           # web
+      ├─ layout.kcm            # Android (physical keyboard)
       └─ layout.svg
 
 You can also ask for a single target by specifying the file extension:
@@ -320,6 +321,27 @@ Sadly, it seems there’s no way to install keyboard layouts in ``~/.config/xkb`
     -- `Peter Hutterer`_
 
 .. _`Peter Hutterer`: https://who-t.blogspot.com/2020/09/no-user-specific-xkb-configuration-in-x.html
+
+
+Android: ``*.kcm``
+``````````````````
+
+``*.kcm`` files are KeyCharacterMaps. On Android they apply to physical
+(keyboard-having) devices, not to the on-screen keyboard. A ``*.kcm`` file
+alone does nothing on a phone; it must be shipped by a layout-provider app
+that declares it in its manifest (``KEYBOARD_LAYOUTS`` meta-data), after which
+it becomes selectable in:
+
+* Settings → System → Languages & input → Physical keyboard
+
+The kalamine KCM uses ``type OVERLAY``: the keyboard is expected to emit
+QWERTY keycodes and the OS owns the layout conversion. Dead keys are emitted
+as combining characters (the platform IME ligates them with the next letter),
+and the OneDeadKey layer is reachable through the ``shift+ralt`` level.
+
+See `the Android documentation`_ for details on the KCM format.
+
+.. _`the Android documentation`: https://source.android.com/docs/core/input/key-character-map-files
 
 
 Resources
