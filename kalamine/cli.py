@@ -3,11 +3,11 @@
 from contextlib import contextmanager
 from importlib import metadata
 from pathlib import Path
-from typing import Iterator, List, Literal, Union
+from typing import Iterator, List, Literal, Optional, Union
 
 import click
 
-from .generators import ahk, keylayout, klc, web, xkb
+from .generators import ahk, kcm, keylayout, klc, web, xkb
 from .help import create_layout, user_guide
 from .layout import KeyboardLayout, load_layout
 from .server import keyboard_server
@@ -69,6 +69,11 @@ def build_all(layout: KeyboardLayout, output_dir_path: Path) -> None:
         with xkb_custom_path.open("w", encoding="utf-8", newline="\n") as file:
             file.write(xkb.xkb_symbols(layout))
 
+    # Android driver
+    with file_creation_context(".kcm") as kcm_path:
+        with kcm_path.open("w", encoding="utf-8", newline="\n") as file:
+            file.write(kcm.kcm(layout))
+
     # JSON data
     with file_creation_context(".json") as json_path:
         json_path.write_text(web.pretty_json(layout), encoding="utf8")
@@ -101,16 +106,25 @@ def build_all(layout: KeyboardLayout, output_dir_path: Path) -> None:
     is_flag=True,
     help="Keep shortcuts at their qwerty location",
 )
+@click.option(
+    "--geometry",
+    default=None,
+    type=click.Choice(["ANSI", "ISO", "ERGO"]),
+    help="Override the layout geometry (e.g. to build ANSI and ISO variants).",
+)
 def build(
     layout_descriptors: List[Path],
     out: Union[Path, Literal["all"]],
     angle_mod: bool,
     qwerty_shortcuts: bool,
+    geometry: Optional[str],
 ) -> None:
     """Convert TOML/YAML descriptions into OS-specific keyboard drivers."""
 
     for input_file in layout_descriptors:
         layout = KeyboardLayout(load_layout(input_file), angle_mod, qwerty_shortcuts)
+        if geometry:
+            layout.re_geometry(geometry)
 
         # default: build all in the `dist` subdirectory
         if out == "all":
@@ -118,7 +132,7 @@ def build(
             continue
 
         # quick output: reuse the input name and change the file extension
-        if out in ["keylayout", "klc", "xkb_keymap", "xkb_symbols", "svg"]:
+        if out in ["keylayout", "klc", "xkb_keymap", "xkb_symbols", "kcm", "svg"]:
             output_file = input_file.with_suffix(f".{out}")
         else:
             output_file = Path(out)
@@ -147,6 +161,10 @@ def build(
         elif output_file.suffix == ".xkb_symbols":
             with output_file.open("w", encoding="utf-8", newline="\n") as file:
                 file.write(xkb.xkb_symbols(layout))
+
+        elif output_file.suffix == ".kcm":
+            with output_file.open("w", encoding="utf-8", newline="\n") as file:
+                file.write(kcm.kcm(layout))
 
         elif output_file.suffix == ".json":
             output_file.write_text(web.pretty_json(layout), encoding="utf8")

@@ -1,0 +1,62 @@
+# kalamine key ids -> Android KEYCODE names
+# used by the Android KCM driver
+android:
+  spce: SPACE
+
+  # digits
+  ae01: '1'
+  ae02: '2'
+  ae03: '3'
+  ae04: '4'
+  ae05: '5'
+  ae06: '6'
+  ae07: '7'
+  ae08: '8'
+  ae09: '9'
+  ae10: '0'
+
+  # letters, first row
+  ad01: Q
+  ad02: W
+  ad03: E
+  ad04: R
+  ad05: T
+  ad06: Y
+  ad07: U
+  ad08: I
+  ad09: O
+  ad10: P
+
+  # letters, second row
+  ac01: A
+  ac02: S
+  ac03: D
+  ac04: F
+  ac05: G
+  ac06: H
+  ac07: J
+  ac08: K
+  ac09: L
+  ac10: SEMICOLON
+
+  # letters, third row
+  ab01: Z
+  ab02: X
+  ab03: C
+  ab04: V
+  ab05: B
+  ab06: N
+  ab07: M
+  ab08: COMMA
+  ab09: PERIOD
+  ab10: SLASH
+
+  # pinky keys
+  tlde: GRAVE
+  ae11: MINUS
+  ae12: EQUALS
+  ad11: LEFT_BRACKET
+  ad12: RIGHT_BRACKET
+  ac11: APOSTROPHE
+  bksl: BACKSLASH
+  lsgt: PLUS # via `map key 86 PLUS` (ISO 102nd key)

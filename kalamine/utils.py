@@ -97,6 +97,7 @@ class DeadKeyDescr:
     alt: str
     alt_space: str
     alt_self: str
+    combining: str = ""
 
 
 DEAD_KEYS = [DeadKeyDescr(**data) for data in load_data("dead_keys")]
